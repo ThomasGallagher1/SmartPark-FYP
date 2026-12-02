@@ -1,0 +1,6 @@
+{
+  "name": "smartpark-shared",
+  "private": true,
+  "description": "Code shared by web/ and backend/. No dependencies, nothing to install.",
+  "type": "module"
+}
