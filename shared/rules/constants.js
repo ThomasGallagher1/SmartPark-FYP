@@ -24,3 +24,31 @@ export const TOLERANCE_MS = 10 * MINUTE;
 
 export const PLATE_MIN_LENGTH = 1;
 export const PLATE_MAX_LENGTH = 10;
+
+export const MIN_PLATE_CONFIDENCE = 0.6;
+export const MIN_LUX = 20;
+
+export const BOOKING_STATUS = {
+    CONFIRMED: 'confirmed',
+    CANCELLED: 'cancelled'
+};
+
+export const MAP_STATE = {
+  AVAILABLE: 'available',
+  RESERVED: 'reserved',
+  OCCUPIED: 'occupied',
+  LEAVING: 'leaving',
+  UNAUTHORIZED: 'unauthorized',
+  FLAGGED: 'flagged',
+  FAULT: 'fault',
+};
+
+export const MAP_STATE_PRIORITY = [
+    MAP_STATE.FAULT,
+    MAP_STATE.FLAGGED,
+    MAP_STATE.UNAUTHORIZED,
+    MAP_STATE.LEAVING,
+    MAP_STATE.OCCUPIED,
+    MAP_STATE.RESERVED,
+    MAP_STATE.AVAILABLE
+];

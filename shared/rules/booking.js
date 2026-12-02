@@ -1,4 +1,4 @@
-import {OPEN_HOUR, CLOSE_HOUR, PLATE_MIN_LENGTH, PLATE_MAX_LENGTH} from './constants.js';
+import {OPEN_HOUR, CLOSE_HOUR, PLATE_MIN_LENGTH, PLATE_MAX_LENGTH, TOLERANCE_MS, NO_SHOW_MS, MIN_PLATE_CONFIDENCE, MIN_LUX, BOOKING_STATUS, MAP_STATE, MAP_STATE_PRIORITY, TIME} from './constants.js';
 
 export function startOfDay(ms){
     const date = new Date(ms);
@@ -45,3 +45,83 @@ export function plateIsValid(a,b){
     const pb = normalizePlate(b);
     return pa.length > 0 && pa === pb;
 }
+
+export function isInBookedWindow(booking, now){
+    return now >= booking.start && now < booking.end;
+}
+
+export function isInToleranceWindow(booking, now){
+    return now >= booking.start - TOLERANCE_MS && now < booking.end + TOLERANCE_MS;
+}
+
+export function noShowTime(booking){
+    return booking.start + NO_SHOW_MS;
+}
+
+export function isNoShow(booking, now){
+    return booking.status === BOOKING_STATUS.CONFIRMED && !booking.arrivedAt && now >= noShowTime(booking);
+}
+
+export function isLiveBooking(booking, now){
+    return booking.status === BOOKING_STATUS.CONFIRMED && !isNoShow(booking, now);
+}
+
+export function leaveByTime(booking){
+    return booking.end + TOLERANCE_MS;
+}
+
+export function minutesToLeave(leaveBy, now){
+    return Math.max(0, Math.ceil((leaveBy - now) / TIME.MINUTE));
+}
+
+export function isUnclearRead(observation){
+    if (!observation || !observation.occupied) return false;
+    if (!observation.plate) return true;
+    if (observation.plateConf != null && observation.plateConf < MIN_PLATE_CONFIDENCE) return true;
+    if (observation.lux != null && observation.lux < MIN_LUX) return true;
+    return false;
+}
+
+export function mapStateFor(spaceId, context){
+    const { bookings, observation, plateOf, now, fault = false } = context;
+    const observations = observation || {occupied: false};
+    const here = bookings.filter((b) => b.spaceId === spaceId && isLiveBooking(b, now));
+    const current = here.find((b) => isInBookedWindow(b, now));
+    const candidates = [];
+
+    if (observations.occupied){
+        if(isUnclearRead(observations)){
+            candidates.push({state:MAP_STATE.FLAGGED, booking: current, reason: 'Camera could not read the plate clearly. '});
+        } else if (current){
+            if (plateIsValid(observations.plate, plateOf(current.userId))){
+                candidates.push({state:MAP_STATE.OCCUPIED, booking: current, reason: 'Plate matches the booking.'});
+            } else {
+                candidates.push({state:MAP_STATE.UNAUTHORIZED, booking: current, reason: 'Plate does not match the booking.'});
+            }
+        } else {
+            const match = here.find((b) => isInToleranceWindow(b, now) && plateIsValid(observations.plate, plateOf(b.userId)));
+            if (match && now >= match.end){
+                candidates.push({state:MAP_STATE.LEAVING, booking: match, leaveBy:leaveByTime(match),reason: 'Booking has ended. The car has a few minutes to leave'});
+            } else if (match){
+                candidates.push({state:MAP_STATE.OCCUPIED, booking: match, reason: 'Arrived a little before the booking starts.'});
+            } else {
+                candidates.push({state:MAP_STATE.UNAUTHORIZED, booking: null, reason: 'Car is in the space without a booking.'});
+            }
+        }
+    }else{
+        const waiting = here.find((b) => now >= b.start - TOLERANCE_MS && now < b.end + TOLERANCE_MS);
+        if (waiting){
+            candidates.push({state:MAP_STATE.RESERVED, booking: waiting, reason: 'Booking is active but the car has not arrived yet.'});
+        }
+    }
+
+    if (fault){
+        candidates.push({state:MAP_STATE.FAULT, booking: current, reason: 'Camera is reporting a fault.'});
+    }
+
+    candidates.push({state:MAP_STATE.AVAILABLE, booking: null, reason: 'Space is available.'});
+
+    candidates.sort((a,b) => MAP_STATE_PRIORITY.indexOf(a.state) - MAP_STATE_PRIORITY.indexOf(b.state));
+    return candidates[0];
+}
+
