@@ -29,8 +29,9 @@ export const MIN_PLATE_CONFIDENCE = 0.6;
 export const MIN_LUX = 20;
 
 export const BOOKING_STATUS = {
-    CONFIRMED: 'confirmed',
-    CANCELLED: 'cancelled'
+  HELD: 'held',
+  CONFIRMED: 'confirmed',
+  CANCELLED: 'cancelled'
 };
 
 export const MAP_STATE = {

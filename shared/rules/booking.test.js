@@ -1,5 +1,5 @@
 import * as booking from './booking.js';
-import { MAP_STATE, MAP_STATE_PRIORITY, BOOKING_STATUS, TOLERANCE_MS, NO_SHOW_MS, TIME } from './constants.js';
+import { MAP_STATE, MAP_STATE_PRIORITY, BOOKING_STATUS, TOLERANCE_MS, NO_SHOW_MS, HOLD_MS, TIME } from './constants.js';
 
 const at = (hour, minute = 0) =>  new Date(2026, 10, 25, hour, minute).getTime();
 
@@ -76,6 +76,18 @@ describe('map states', () => {
 
     test('one character off is unauthorised (red)', () => {
         expect(stateOf(at(12, 5), car('DEMO457'))).toBe(MAP_STATE.UNAUTHORIZED);
+    });
+
+    test('a hold shows blue, then white once HOLD_MS has passed', () => {
+        const held = [makeBooking({status: BOOKING_STATUS.HELD, heldUntil: at (0,10) + HOLD_MS})];
+        expect(stateOf(at(0,10), EMPTY, held)).toBe(MAP_STATE.RESERVED);
+        expect(stateOf(at(0,10) + NO_SHOW_MS, EMPTY, held)).toBe(MAP_STATE.AVAILABLE);
+    });
+
+    test("pressing I'm here turns the space green and stops the no-show", () => {
+        const checkedIn = [makeBooking({checkedInAt: at(12, 5)})];
+        expect(stateOf(at(12, 5), EMPTY, checkedIn)).toBe(MAP_STATE.OCCUPIED);
+        expect(stateOf(at(12) + NO_SHOW_MS, EMPTY, checkedIn)).toBe(MAP_STATE.OCCUPIED);
     });
 
     test('the booked car in its space is correctly occupied (green)', () => {

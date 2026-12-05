@@ -59,7 +59,7 @@ export function noShowTime(booking){
 }
 
 export function isNoShow(booking, now){
-    return booking.status === BOOKING_STATUS.CONFIRMED && !booking.arrivedAt && now >= noShowTime(booking);
+    return booking.status === BOOKING_STATUS.CONFIRMED && !booking.arrivedAt && !booking.checkedInAt && now >= noShowTime(booking);
 }
 
 export function isLiveBooking(booking, now){
@@ -72,6 +72,10 @@ export function leaveByTime(booking){
 
 export function minutesToLeave(leaveBy, now){
     return Math.max(0, Math.ceil((leaveBy - now) / TIME.MINUTE));
+}
+
+export function isHoldActive(booking, now){
+    return booking.status === BOOKING_STATUS.HELD && now < booking.heldUntil;
 }
 
 export function isUnclearRead(observation){
@@ -109,9 +113,14 @@ export function mapStateFor(spaceId, context){
             }
         }
     }else{
-        const waiting = here.find((b) => now >= b.start - TOLERANCE_MS && now < b.end + TOLERANCE_MS);
-        if (waiting){
+        const waiting = here.find((b) => now >= b.start - TOLERANCE_MS && now < b.end);
+        const hold = bookings.find((b) => b.spaceId === spaceId && isHoldActive(b, now));
+        if(current && current.checkedInAt){
+            candidates.push({state: MAP_STATE.OCCUPIED, booking: current, reason: "Student pressed I'm here"});
+        } else if (waiting){
             candidates.push({state:MAP_STATE.RESERVED, booking: waiting, reason: 'Booking is active but the car has not arrived yet.'});
+        } else if (hold){
+            candidates.push({state:MAP_STATE.RESERVED, booking: hold, reason: 'On hold: someone is currently booking this space'});
         }
     }
 
