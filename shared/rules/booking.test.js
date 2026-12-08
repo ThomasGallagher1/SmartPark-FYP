@@ -78,6 +78,16 @@ describe('map states', () => {
         expect(stateOf(at(12, 5), car('DEMO457'))).toBe(MAP_STATE.UNAUTHORIZED);
     });
 
+    test('back-to-back: the last car gets its grace period, the next student still has time to arrive', () => {
+        const sam = makeBooking({start: at (9), end: at(10), arrivedAt: at(9,2)});
+        const next = makeBooking({id: 'b2', userId: 'u2', start: at(10), end: at(11)});
+        const both = [sam, next];
+        expect(stateOf(at(10,5), car('DEMO456'), both)).toBe(MAP_STATE.LEAVING);
+        expect(stateOf(at(10) + TOLERANCE_MS, car('DEMO456'), both)).toBe(MAP_STATE.UNAUTHORIZED);
+        expect(stateOf(at(10,6), EMPTY, both)).toBe(MAP_STATE.RESERVED);
+        expect(stateOf(at(10) + NO_SHOW_MS, both)).toBe(MAP_STATE.AVAILABLE);
+    })
+
     test('a hold shows blue, then white once HOLD_MS has passed', () => {
         const held = [makeBooking({status: BOOKING_STATUS.HELD, heldUntil: at (0,10) + HOLD_MS})];
         expect(stateOf(at(0,10), EMPTY, held)).toBe(MAP_STATE.RESERVED);

@@ -97,9 +97,12 @@ export function mapStateFor(spaceId, context){
         if(isUnclearRead(observations)){
             candidates.push({state:MAP_STATE.FLAGGED, booking: current, reason: 'Camera could not read the plate clearly. '});
         } else if (current){
+            const justEnded = here.find((b) => now >= b.end && now < leaveByTime(b) && plateIsValid(observations.plate, plateOf(b.userId)));    
             if (plateIsValid(observations.plate, plateOf(current.userId))){
                 candidates.push({state:MAP_STATE.OCCUPIED, booking: current, reason: 'Plate matches the booking.'});
-            } else {
+            } else if (justEnded){
+                candidates.push({state:MAP_STATE.LEAVING, booking: justEnded, leaveBy: leaveByTime(justEnded), reason: 'Booking has ended. The car has a few minutes to leave.'});
+            } else{
                 candidates.push({state:MAP_STATE.UNAUTHORIZED, booking: current, reason: 'Plate does not match the booking.'});
             }
         } else {
