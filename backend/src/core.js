@@ -101,5 +101,11 @@ export function createCore({bookings, plateOf, activeNodeId = ACTIVE_NODE_ID}){
         return {booking};
     }
 
-    return{handleMessage, spaceStates, isNodeOffline, setSpaceFault, holdSpace, confirmBooking, checkIn};
+    function listBookings(){
+        return bookings
+            .filter((b) => b.status === BOOKING_STATUS.HELD || b.status === BOOKING_STATUS.CONFIRMED)
+            .sort((a, b) => a.start - b.start);
+    }
+
+    return{handleMessage, spaceStates, isNodeOffline, setSpaceFault, holdSpace, confirmBooking, checkIn, listBookings};
 }
