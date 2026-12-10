@@ -2,6 +2,8 @@ import express from 'express';
 import { minutesToLeave } from '../../shared/rules/booking.js';
 import { MAP_STATE } from '../../shared/rules/constants.js';
 
+const STREAM_EVERY_MS =1000;
+
 export function createApp({core, clock}){
     const app = express();
     app.use(express.json());
@@ -9,13 +11,30 @@ export function createApp({core, clock}){
         res.json({ok: true, now: clock.now()});
     });
 
-    app.get('/api/spaces', (req, res) => {
+    function snapshot(){
         const now = clock.now();
         const spaces = core.spaceStates(now).map((s) => ({
             ...s,
             minutesToLeave: s.state === MAP_STATE.LEAVING ? minutesToLeave(s.leaveBy, now) : null,
         }));
-        res.json({now, spaces})
+        return {now, spaces};
+    }
+
+    app.get('/api/spaces', (req, res) => {
+        res.json(snapshot());
+    });
+
+    app.get('/api/stream', (req, res) => {
+        res.set({
+            'Content-Type': 'text/event-stream',
+            'Cache-Control': 'no-cache',
+            Connection: 'keep-alive',
+        });
+        res.flushHeaders();
+        const send = () => res.write(`data: ${JSON.stringify(snapshot())}\n\n`);
+        send();
+        const timer =setInterval(send, STREAM_EVERY_MS);
+        req.on('close', () => clearInterval(timer));
     });
 
     app.get('/api/bookings', (req, res) => {
