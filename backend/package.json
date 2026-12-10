@@ -5,7 +5,8 @@
     "type": "module",
     "scripts": {
         "test": "jest",
-        "start": "node src/server.js"
+        "start": "node src/server.js",
+        "fake-node": "node scripts/fakeNode.js"
     },
     "devDependencies": {
         "@babel/core": "^8.1.5",
