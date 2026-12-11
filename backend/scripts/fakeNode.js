@@ -11,7 +11,7 @@ const pi = {
     mode: 'edge',
     trigger: 'sensor',
     fw: 'fake-0.1.0',
-    nextReposrtS: 30,
+    nextReportS: 30,
 };
 
 const HEARTBEAT_MS = 10 * 1000;

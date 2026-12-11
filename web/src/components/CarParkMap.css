@@ -1,0 +1,84 @@
+.carpark {margin: 0; border: 1px solid #000; background: #fff;}
+
+.carpark__kerb{
+    padding: 2px 8xp;
+    border-bottom: 1px solid #000;
+    font-size: 0.7rem;
+    color: #444;
+}
+
+.carpark__bays {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 10px;
+    border-right: 1px solid #000;
+}
+
+.bay{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 220px;
+    padding: 10px 4px;
+    border: 0;
+    border-left: 1px solid #000;
+    background: var(--tone, #fff);
+    color: var(--tone-ink, #fff);
+    cursor: pointer;
+    text-align: center;
+}
+
+.bay:disabled{cursor: default;}
+
+.bay__status {
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    background: rgba(0,0,0,0.18);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.bay__countdown{font-size: 1rem; font-weight: 800;}
+.bay__number{margin-top: auto; font-size: 1.3rem; font-weight: 700;}
+.bay__detail {font-size: 0.75rem; min-height: 2.5rem;}
+.bay__fault{width: 70%; max-width: 90px;}
+.bay__fault line{stroke-linecap: round;}
+
+.bay--available {--tone: var(--state-available); --tone-ink: #000;}
+.bay--available .bay__status {background: #fff;}
+.bay--reserved {--tone: var(--state-reserved);}
+.bay--occupied {-tone: var(--state-occupied); }
+.bay--leaving {--tone: var(--state-leaving); --tone-ink: #1d1400; }
+.bay--unauthorized {--tone: var(--state-unauthorized); }
+.bay--flagged {--tone: var(--state-flagged); --tone-ink: #1d1400; }
+.bay--fault {--tone: var(--state-fault); }
+.bay--free {--tone: var(--state-free); }
+.bay--held {--tone: var(--state-held); }
+.bay--booked {--tone: var(--state-unauthorized); }
+
+.carpark__lane {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    padding: 0 14px;
+    border-top: 1px solid #000;
+}
+.carpark__dash{ flex: 1; border-top: 1px dashed #000;}
+
+.bay--pulse{animation: flash 1s steps(2, jump-none) infinite;}
+@keyframes flash{
+    from{background: var(--state-unauthorized);}
+    to {background: var(--state-unauthorized-dark);}
+}
+@media (prefers-reduced-motion: reduce){
+    .bay--pulse {animation: none; box-shadow: inset 0 0 0 4px #000;}
+}
+
+@media (max-width: 560px){
+    .carpark__bays{margin: 0 4px;}
+    .bay{min-height: 190px;}
+    .bay__status{font-size: 0.6rem;}
+    .bay__countdown{font-size: 0.8rem;}
+}
