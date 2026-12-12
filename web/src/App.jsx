@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLiveMap } from './useLiveMap.js';
-import CarParkMap from './components/CarParkMap.jsx';
+import AdminScreen from './admin/AdminScreen.jsx';
 import './App.css';
 
 const clockText = (ms) => new Date(ms).toLocaleTimeString('en-IE', {hour: '2-digit', minute: '2-digit'});
@@ -24,19 +24,9 @@ export default function App() {
     </header>
 
     <main className='page'>
-      {live && (
-        <CarParkMap
-          bays={live.spaces.map((s) => ({
-            spaceId: s.spaceId,
-            tone: s.state,
-            label: s.state,
-            pulse: s.state === 'unauthorized',
-            fault: s.state === 'fault',
-            countdown: s.minutesToLeave != null ? `${s.minutesToLeave} min to leave` : null,
-            disabled: true,
-          }))}
-          />
-      )}
+      {!live && <p>Connecting to Backend...</p>}
+      {live && screen === 'admin' && <AdminScreen live={live}/>}
+      {live && screen === 'student' && <p>Student screen</p>}
     </main>
   </>
   );

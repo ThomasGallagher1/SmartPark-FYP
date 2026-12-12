@@ -1,0 +1,38 @@
+.legend{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 6px 16px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.legend li{display: flex; align-items: center; gap: 6px;}
+.legend__swatch{
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #000;
+    background: var(--tone);
+}
+
+.admin__columns{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.admin_list{padding-left: 18px; font-size: 0.9rem; line-height: 1.5;}
+
+.demo{
+    margin-top: 16px;
+    padding: 12px;
+    border: 2px dashed #000;
+    background: #ffff99;
+}
+
+.demo h2{margin: 0 0 8px; font-size: 1rem;}
+.demo__buttons {display: flex; flex-wrap: wrap; gap: 8px;}
+.demo__buttons button {padding: 6px 12px; border: 1px solid #000; background: #fff; cursor: pointer;}
+.demo__message {margin: 8px 0 0; font-weight: 700;}

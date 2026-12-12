@@ -91,6 +91,14 @@ describe('the API', () => {
         const res = await request(app).get('/api/bookings?userId=u1');
         expect(res.body.map((b) => b.id)).toEqual(['b1']);
     });
+
+    test('a hold that ran out drops off the booking list', async () => {
+        const {app, clock} = setup();
+        await request(app).post('/api/bookings/hold').send({userId: 'u2', spaceId: 'S4', start: at(9), end: at(10) });
+        expect((await request(app).get('/api/bookings')).body.map((b) => b.spaceId)).toContain('S4');
+        clock.set(at(0,10) + HOLD_MS);
+        expect((await request(app).get('/api/bookings')).body.map((b) => b.spaceId)).not.toContain('S4');
+    })
 });
 
 

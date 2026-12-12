@@ -20,6 +20,7 @@ test('the live stream sends the map straight away', async () => {
     const message = JSON.parse(text.slice('data: '.length));
     expect(message.now).toBe(at(9, 5));
     expect(message.spaces).toHaveLength(4);
+    expect(message.bookings.map((b) => b.id)).toEqual(['b1', 'b2', 'b3']);
 
     hangUp.abort();
     await new Promise((resolve) => server.close(resolve));

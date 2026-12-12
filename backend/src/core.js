@@ -101,9 +101,9 @@ export function createCore({bookings, plateOf, activeNodeId = ACTIVE_NODE_ID}){
         return {booking};
     }
 
-    function listBookings(){
+    function listBookings(now){
         return bookings
-            .filter((b) => b.status === BOOKING_STATUS.HELD || b.status === BOOKING_STATUS.CONFIRMED)
+            .filter((b) => b.status === BOOKING_STATUS.CONFIRMED || isHoldActive(b, now))
             .sort((a, b) => a.start - b.start);
     }
 

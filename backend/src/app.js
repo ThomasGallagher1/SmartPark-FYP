@@ -17,7 +17,7 @@ export function createApp({core, clock}){
             ...s,
             minutesToLeave: s.state === MAP_STATE.LEAVING ? minutesToLeave(s.leaveBy, now) : null,
         }));
-        return {now, spaces};
+        return {now, spaces, bookings: core.listBookings(now)};
     }
 
     app.get('/api/spaces', (req, res) => {
@@ -38,7 +38,7 @@ export function createApp({core, clock}){
     });
 
     app.get('/api/bookings', (req, res) => {
-        const all = core.listBookings();
+        const all = core.listBookings(clock.now());
         const{userId} = req.query;
         res.json(userId ? all.filter((b) => b.userId === userId) : all);
     });

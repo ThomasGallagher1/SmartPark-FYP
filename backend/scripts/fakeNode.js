@@ -33,6 +33,9 @@ client.on('connect', () => {
     send(makeOnline(pi.id, true));
     send(makeStatus(pi, spaces, health(), Date.now()));
     setInterval(() => send(makeStatus(pi, spaces, health(), Date.now())), HEARTBEAT_MS);
+    for(const spaceId of SPACE_IDS){
+        send(makeReading(pi, {spaceId, occupied: false, plate: null, plateConfidence: null, lux: 410, elapsedMs: 600}))
+    }
 });
 client.on('error', (err) => console.log(`MQTT error: ${err.message}`));
 

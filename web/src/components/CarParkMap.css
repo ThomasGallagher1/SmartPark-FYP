@@ -1,7 +1,7 @@
 .carpark {margin: 0; border: 1px solid #000; background: #fff;}
 
 .carpark__kerb{
-    padding: 2px 8xp;
+    padding: 2px 8px;
     border-bottom: 1px solid #000;
     font-size: 0.7rem;
     color: #444;
@@ -48,14 +48,14 @@
 .bay--available {--tone: var(--state-available); --tone-ink: #000;}
 .bay--available .bay__status {background: #fff;}
 .bay--reserved {--tone: var(--state-reserved);}
-.bay--occupied {-tone: var(--state-occupied); }
+.bay--occupied {--tone: var(--state-occupied); }
 .bay--leaving {--tone: var(--state-leaving); --tone-ink: #1d1400; }
 .bay--unauthorized {--tone: var(--state-unauthorized); }
 .bay--flagged {--tone: var(--state-flagged); --tone-ink: #1d1400; }
 .bay--fault {--tone: var(--state-fault); }
-.bay--free {--tone: var(--state-free); }
-.bay--held {--tone: var(--state-held); }
-.bay--booked {--tone: var(--state-unauthorized); }
+.bay--free {--tone: var(--book-free); }
+.bay--held {--tone: var(--book-held); }
+.bay--booked {--tone: var(--book-unauthorized); }
 
 .carpark__lane {
     display: flex;
