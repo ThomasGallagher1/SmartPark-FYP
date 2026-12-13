@@ -55,7 +55,8 @@
 .bay--fault {--tone: var(--state-fault); }
 .bay--free {--tone: var(--book-free); }
 .bay--held {--tone: var(--book-held); }
-.bay--booked {--tone: var(--book-unauthorized); }
+.bay--booked {--tone: var(--book-booked); }
+.bay--mine{--tone: var(--book-mine); }
 
 .carpark__lane {
     display: flex;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLiveMap } from './useLiveMap.js';
 import AdminScreen from './admin/AdminScreen.jsx';
+import StudentScreen from './student/StudentScreen.jsx';
 import './App.css';
 
 const clockText = (ms) => new Date(ms).toLocaleTimeString('en-IE', {hour: '2-digit', minute: '2-digit'});
@@ -26,7 +27,7 @@ export default function App() {
     <main className='page'>
       {!live && <p>Connecting to Backend...</p>}
       {live && screen === 'admin' && <AdminScreen live={live}/>}
-      {live && screen === 'student' && <p>Student screen</p>}
+      {live && screen === 'student' && <StudentScreen live={live} />}
     </main>
   </>
   );

@@ -17,6 +17,7 @@
   --book-free: #1e7b45;
   --book-held: #1d5fae;
   --book-booked: #c62828;
+  --book-mine: #6a1b9a;
 }
 
 *{box-sizing: border-box;}

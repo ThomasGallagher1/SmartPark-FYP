@@ -67,6 +67,13 @@ export function createCore({bookings, plateOf, activeNodeId = ACTIVE_NODE_ID}){
         if(isFaulty) faultySpaces.add(spaceId);
         else faultySpaces.delete(spaceId);
     }
+
+    function clockJumped(ms){
+        for (const node of Object.values(nodes)){
+            if(node.lastHeardAt != null) node.lastHeardAt += ms;
+        }
+    }
+
     function spaceStates(now){
         const nodeDown = isNodeOffline(activeNodeId, now);
         return SPACE_IDS.map((spaceId) => ({
@@ -107,5 +114,5 @@ export function createCore({bookings, plateOf, activeNodeId = ACTIVE_NODE_ID}){
             .sort((a, b) => a.start - b.start);
     }
 
-    return{handleMessage, spaceStates, isNodeOffline, setSpaceFault, holdSpace, confirmBooking, checkIn, listBookings};
+    return{handleMessage, clockJumped, spaceStates, isNodeOffline, setSpaceFault, holdSpace, confirmBooking, checkIn, listBookings};
 }

@@ -99,6 +99,13 @@ describe('the API', () => {
         clock.set(at(0,10) + HOLD_MS);
         expect((await request(app).get('/api/bookings')).body.map((b) => b.spaceId)).not.toContain('S4');
     })
+
+    test('jumping the demo clock does not make the Pi look offline', async () => {
+        const {app} = setup();
+        await request(app).post('/api/demo/clock').send({at: at(9)});
+        const map = await request(app).get('/api/spaces');
+        expect(map.body.spaces.find((s) => s.spaceId === 'S4').state).toBe(MAP_STATE.AVAILABLE);
+    });
 });
 
 

@@ -2,21 +2,25 @@ import CarParkMap from "../components/CarParkMap.jsx";
 import DemoControls from "./DemoControls.jsx";
 import { MAP_STATE } from "../../../shared/rules/constants.js";
 import { STATE_META } from "./stateMeta.js";
+import { nextBooked } from "./nextBooked.js";
 import './Admin.css';
 
 const hhmm = (ms) => new Date(ms).toLocaleTimeString('en-IE', {hour: '2-digit', minute: '2-digit'});
 
 export default function AdminScreen({live}){
-    const bays = live.spaces.map((s) => ({
-        spaceId: s.spaceId,
-        tone: s.state, 
-        label: STATE_META[s.state].label,
-        pulse: s.state === MAP_STATE.UNAUTHORIZED,
-        fault: s.state === MAP_STATE.FAULT,
-        countdown: s.minutesToLeave != null ? `${s.minutesToLeave} min to leave` : null,
-        detail: s.booking ? `${hhmm(s.booking.start)}-${hhmm(s.booking.end)}` : '',
-        disabled: true,
-    }));
+    const bays = live.spaces.map((s) => {
+        const next = s.state === MAP_STATE.AVAILABLE ? nextBooked(s.spaceId, live.bookings, live.now) : null;
+        return {
+            spaceId: s.spaceId,
+            tone: s.state, 
+            label: next || STATE_META[s.state].label,
+            pulse: s.state === MAP_STATE.UNAUTHORIZED,
+            fault: s.state === MAP_STATE.FAULT,
+            countdown: s.minutesToLeave != null ? `${s.minutesToLeave} min to leave` : null,
+            detail: s.booking ? `${hhmm(s.booking.start)}-${hhmm(s.booking.end)}` : '',
+            disabled: true,
+        };  
+    });
 
     return(
         <>

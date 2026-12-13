@@ -68,7 +68,9 @@ export function createApp({core, clock}){
     app.post('/api/demo/clock', (req, res) => {
         const at = req.body?.at;
         if (!Number.isFinite(at)) return res.status(400).json({error: ' at(milliseconds) is needed/'});
+        const before = clock.now();
         clock.set(at);
+        core.clockJumped(clock.now() - before);
         res.json({now: clock.now()});
     });
 
