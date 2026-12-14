@@ -1,5 +1,7 @@
 import { MAP_STATE } from "../../../shared/rules/constants.js";
-
+ 
+// stateMeta.js – the words for each of the seven map states: a short label for the map and a
+// longer hint for the colour key. One place, so the map, key and lists always say the same thing.
 export const STATE_META = {
     [MAP_STATE.AVAILABLE]: {label: 'Available', hint: 'Free, no car'},
     [MAP_STATE.RESERVED]: {label: 'Reserved', hint: 'Booked waiting for the car'},

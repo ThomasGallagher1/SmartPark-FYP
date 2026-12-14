@@ -1,5 +1,9 @@
+/* Admin.css – the admin screen: colour key, two lists side by side, and the demo box. */
+ 
+/* The colour key: as many columns as fit, each at least 240px wide. */
 .legend{
     display: grid;
+    /* auto-fit: fit in as many columns as there's room for; each is at least 240px and shares any extra space. */
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 6px 16px;
     margin: 12px 0;
@@ -7,8 +11,9 @@
     list-style: none;
     font-size: 0.85rem;
 }
-
+ 
 .legend li{display: flex; align-items: center; gap: 6px;}
+/* The small colour square. Its colour comes from the bay--<state> class it also has. */
 .legend__swatch{
     flex: none;
     width: 18px;
@@ -16,22 +21,24 @@
     border: 1px solid #000;
     background: var(--tone);
 }
-
+ 
+/* The two lists side by side, or one under the other on a narrow screen. */
 .admin__columns{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 16px;
 }
-
+ 
 .admin_list{padding-left: 18px; font-size: 0.9rem; line-height: 1.5;}
-
+ 
+/* The demo box is dashed and yellow so it's clearly not part of the real product. */
 .demo{
     margin-top: 16px;
     padding: 12px;
     border: 2px dashed #000;
     background: #ffff99;
 }
-
+ 
 .demo h2{margin: 0 0 8px; font-size: 1rem;}
 .demo__buttons {display: flex; flex-wrap: wrap; gap: 8px;}
 .demo__buttons button {padding: 6px 12px; border: 1px solid #000; background: #fff; cursor: pointer;}

@@ -1,17 +1,23 @@
 import './CarParkMap.css';
-
+ 
+// CarParkMap.jsx – draws the four spaces between the footpath and the driving lane. Both screens use it.
+// It only draws: each screen decides what every bay says and its colour (tone), then passes them in.
+// onSelect is called with the space ID when a bay is clicked (the student screen uses it to book).
 export default function CarParkMap({bays, onSelect}){
     return(
         <figure className="carpark" aria-label="Car park map">
             <div className="carpark__kerb">Footpath</div>
             <div  className="carpark__bays">
+                {/* One button per space. bay--<tone> picks the colour; bay--pulse makes it flash. */}
                 {bays.map((bay) => (
                     <button
                         key={bay.spaceId}
                         type="button"
                         className={`bay bay--${bay.tone} ${bay.pulse ? 'bay--pulse': ''}`}
+                        // The admin screen passes no onSelect, so clicking there does nothing.
                         onClick={() => onSelect && onSelect(bay.spaceId)}
                         disabled={bay.disabled}
+                        // What a screen reader says, as one sentence.
                         aria-label={`Space ${bay.spaceId}, ${bay.label}. ${bay.countdown || ''} ${bay.detail || ''}`}
                     >
                         <span className="bay__status">{bay.label}</span>
@@ -22,6 +28,7 @@ export default function CarParkMap({bays, onSelect}){
                     </button>
                 ))}
             </div>
+            {/* The driving lane: arrows with a dashed line between them. */}
             <div className="carpark__lane">
                 <span>➜</span>
                 <span className="carpark__dash" />
@@ -30,7 +37,9 @@ export default function CarParkMap({bays, onSelect}){
         </figure>
     );
 }
-
+ 
+// The big red X drawn on a space with a camera fault: a dark-red X with a thinner red X on top,
+// so it shows up on the grey. The numbers are positions on a 100 × 100 grid.
 function FaultX() {
     return (
         <svg className="bay__fault" viewBox=" 0 0 100 100" aria-hidden="true">

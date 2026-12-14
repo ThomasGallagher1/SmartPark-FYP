@@ -1,16 +1,21 @@
+# tests.yml – GitHub Actions: runs lint and every test on GitHub's computers each time code is
+# pushed or a pull request is opened. A red cross on GitHub means something broke.
 name: Tests
 
 on: [push, pull_request]
 
 jobs:
   test:
+    # A fresh Linux machine each time, so the tests can't pass just because of something on my laptop.
     runs-on: ubuntu-latest
     steps:
+      # Get the code, then install Node 24.
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
 
+      # npm ci installs the exact versions in package-lock.json. Lint first, then the web and shared tests.
       - name: Web + shared rules
         working-directory: web
         run: |
@@ -18,6 +23,7 @@ jobs:
           npm run lint
           npm test
 
+      # Then the backend tests.
       - name: Backend
         working-directory: backend
         run: |

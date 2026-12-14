@@ -1,15 +1,20 @@
+/* Student.css – the student screen: cards, booking list, buttons and messages. */
+ 
+/* Each part of the page is a box. The hold card has a thick blue border to stand out. */
 .card {margin: 16px 0; padding: 12px 16px; border: 1px solid #000;}
 .card h2 {margin: 0 0 8px; font-size: 1.1rem;}
 .card--hold{border-width: 3px; border-color: var(--book-held);}
 .card select {margin: 0 0 12px; padding: 4px; font: inherit;}
-
+ 
 .student__list{margin: 0; padding: 0; list-style: none;}
 .student__list li {display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 4px 0;}
 .student__done { color: var(--book-free); font-weight: 700;}
-
+ 
+/* "I'm here" is a white button; "Confirm booking" (.primary) is black so it's the obvious next step. */
 .student__list button,
 .primary {padding: 6px 14px; border: 1px solid #000; background: #fff; cursor: pointer;}
 .primary {background: #000; color: #fff; font-weight: 700;}
-
+ 
 .student__key {font-size: 0.85rem; color: var(--ink-soft);}
+/* Error messages from the backend, e.g. "space already taken". */
 .student__message{ padding: 8px 12px; border: 2px solid var(--book-book); font-weight: 700;}

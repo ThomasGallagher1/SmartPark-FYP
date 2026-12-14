@@ -1,12 +1,15 @@
+/* App.css – the top bar (name, Student/Admin switch, demo time) and the page width. */
+ 
+/* The bar wraps onto two lines on a narrow phone. */
 .topbar{
   display: flex;
   flex-wrap: wrap;
-  align---items: center;
+  align-items: center;
   gap: 12px;
   padding: 10px 16px;
   border-bottom: 2px solid #000;
 }
-
+ 
 .topbar__name{font-size: 1.2rem;}
 .topbar__switch {display: flex;}
 .topbar__switch button {
@@ -15,7 +18,10 @@
   background: #fff;
   cursor: pointer;
 }
+/* The screen you're on is shown black (aria-pressed also tells screen readers). */
 .topbar__switch button[aria-pressed='true'] {background: #000; color: #fff;}
+/* margin-left: auto pushes the clock to the right-hand end. */
 .topbar__clock {margin-left: auto; font-weight: 700;}
-
+ 
+/* Keeps the page a readable width (900px) on a big screen. */
 .page{max-width: 900px; margin: 0 auto; padding: 16px;}

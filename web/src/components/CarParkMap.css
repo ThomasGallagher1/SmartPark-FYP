@@ -1,19 +1,25 @@
+/* CarParkMap.css – the look of the car park map. */
+ 
 .carpark {margin: 0; border: 1px solid #000; background: #fff;}
-
+ 
 .carpark__kerb{
     padding: 2px 8px;
     border-bottom: 1px solid #000;
     font-size: 0.7rem;
     color: #444;
 }
-
+ 
+/* Four spaces side by side, all the same width. */
 .carpark__bays {
     display: grid;
+    /* minmax(0, 1fr): equal widths, and long text can't stretch one space wider than the rest. */
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 0 10px;
     border-right: 1px solid #000;
 }
-
+ 
+/* One space. Its colour comes from --tone (background) and --tone-ink (text), set by the
+   bay--<tone> classes further down. Tall (220px) so it looks like a parking space. */
 .bay{
     display: flex;
     flex-direction: column;
@@ -23,14 +29,16 @@
     padding: 10px 4px;
     border: 0;
     border-left: 1px solid #000;
+    /* The second value is a fallback if no tone class is set. Every bay gets one, so it never shows. */
     background: var(--tone, #fff);
     color: var(--tone-ink, #fff);
     cursor: pointer;
     text-align: center;
 }
-
+ 
 .bay:disabled{cursor: default;}
-
+ 
+/* The label box (e.g. "Occupied"), on a slightly darker strip so it reads on any colour. */
 .bay__status {
     padding: 2px 6px;
     border: 1px solid currentColor;
@@ -38,13 +46,14 @@
     font-size: 0.75rem;
     font-weight: 700;
 }
-
+ 
 .bay__countdown{font-size: 1rem; font-weight: 800;}
 .bay__number{margin-top: auto; font-size: 1.3rem; font-weight: 700;}
 .bay__detail {font-size: 0.75rem; min-height: 2.5rem;}
 .bay__fault{width: 70%; max-width: 90px;}
 .bay__fault line{stroke-linecap: round;}
-
+ 
+/* One class per colour. Light backgrounds (white, orange, yellow) get dark text. */
 .bay--available {--tone: var(--state-available); --tone-ink: #000;}
 .bay--available .bay__status {background: #fff;}
 .bay--reserved {--tone: var(--state-reserved);}
@@ -57,7 +66,7 @@
 .bay--held {--tone: var(--book-held); }
 .bay--booked {--tone: var(--book-booked); }
 .bay--mine{--tone: var(--book-mine); }
-
+ 
 .carpark__lane {
     display: flex;
     align-items: center;
@@ -67,16 +76,20 @@
     border-top: 1px solid #000;
 }
 .carpark__dash{ flex: 1; border-top: 1px dashed #000;}
-
+ 
+/* The wrong-car space flashes between red and dark red once a second.
+   steps(2) makes it a hard switch, not a fade. */
 .bay--pulse{animation: flash 1s steps(2, jump-none) infinite;}
 @keyframes flash{
     from{background: var(--state-unauthorized);}
     to {background: var(--state-unauthorized-dark);}
 }
+/* If the user has turned off animations, show a thick black border instead of flashing. */
 @media (prefers-reduced-motion: reduce){
     .bay--pulse {animation: none; box-shadow: inset 0 0 0 4px #000;}
 }
-
+ 
+/* Phone screens: smaller text and spaces so all four still fit. */
 @media (max-width: 560px){
     .carpark__bays{margin: 0 4px;}
     .bay{min-height: 190px;}

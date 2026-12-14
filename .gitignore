@@ -47,3 +47,7 @@ managed_components/
 *.log
 # Thumbnail cache Windows creates in folders of images (e.g. the dataset).
 Thumbs.db
+
+#Phots the Pi captures: never commit (plates are personal data)
+pi/*.jpg
+pi/captures/

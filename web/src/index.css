@@ -1,33 +1,41 @@
+/* index.css – colours and basics for the whole site. Every colour is named once here, so
+   the map, the key and the lists all use the same ones. */
 :root{
   --font: Arial, Helvetica, sans-serif;
   --ink: #1c1f23;
   --ink-soft: #545b64;
   --line: #dcdad3;
+  /* Yellow outline when you tab to something with the keyboard. */
   --focus: #ffcd00;
-
+ 
+  /* Admin map: one colour per state (see stateMeta.js). */
   --state-available: #ffffff;
   --state-reserved: #1d5fae;
   --state-occupied: #1e7b45;
   --state-leaving: #e8710a;
   --state-unauthorized: #c62828;
+  /* The darker red the wrong-car space flashes to. */
   --state-unauthorized-dark: #7f1010;
   --state-flagged: #e0a106;
   --state-fault: #3c3c3c;
-
+ 
+  /* Student map: free, someone's hold, booked, and my own booking (purple). */
   --book-free: #1e7b45;
   --book-held: #1d5fae;
   --book-booked: #c62828;
   --book-mine: #6a1b9a;
 }
-
+ 
+/* Width includes padding and border, so boxes are the size you set. */
 *{box-sizing: border-box;}
-
+ 
 body{
   margin: 0;
   font-family: var(--font);
   color: var(--ink);
   background: #fff;
 }
-
+ 
+/* Buttons use the page font, not the browser's default. */
 button {font: inherit;}
 :focus-visible{ outline: 3px solid var(--focus); outline-offset: 2px;}
